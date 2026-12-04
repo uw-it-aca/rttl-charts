@@ -35,3 +35,16 @@ httpsSectionName. (httpsSectionName alone is allowed: pin to :443, no redirect.)
 {{- end -}}
 {{- end -}}
 {{- end -}}
+
+{{/*
+TEMP session-timeout fallback: the OAuth2 filter only guards the hub login route,
+so every other hub route must drop any client-supplied identity header before it
+reaches the hub. Remove together with the login route once offline_access works.
+*/}}
+{{- define "rttl-jupyterhub.stripAuthHeaderFilter" -}}
+filters:
+  - type: RequestHeaderModifier
+    requestHeaderModifier:
+      remove:
+        - X-Auth-Request-User
+{{- end -}}

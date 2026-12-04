@@ -10,7 +10,8 @@ spec:
   targetRefs:
     - group: gateway.networking.k8s.io
       kind: HTTPRoute
-      name: {{ include "rttl-jupyterhub.hubRouteName" . }}
+      # TEMP session-timeout fallback: login route only (was the whole hub route)
+      name: {{ include "rttl-jupyterhub.hubRouteName" . }}-login
   oauth2:
     extensionRef:
       name: {{ .Values.global.rttl.features.gatewayOIDC.extensionRef.name }}
