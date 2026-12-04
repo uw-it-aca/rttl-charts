@@ -27,6 +27,8 @@ global:
       # `enabled` is injected per-deployment by rttl-admin (layer 3), like the
       # other feature flags. See supplemental-gatewayoidc-values.yaml for the
       # authenticator payload.
+      # TEMP (chart 0.6.3.1): only the /hub/login route is OAuth2-filtered; other
+      # hub routes strip X-Auth-Request-User (session-timeout fallback).
       gatewayOIDC:
         enabled: false
         # Shared kgateway GatewayExtension that terminates UW OIDC. Per-cluster;

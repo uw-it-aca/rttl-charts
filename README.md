@@ -78,6 +78,14 @@ header; the hub runs a `RemoteUserAuthenticator` that trusts that header instead
 of doing its own Canvas OAuth. Gated by `global.rttl.features.gatewayOIDC.enabled`
 (default `false`), so existing hubs are unaffected.
 
+**TEMPORARY session-timeout fallback (chart 0.6.3.1):** the IdP is not yet issuing
+refresh tokens, so the gateway session would expire after ~10 minutes. While this
+chart version is in use, the OAuth2 `TrafficPolicy` targets only the
+`<release>-login` HTTPRoute (`<baseUrl>/hub/login`); the main hub route and the
+`-api` route are unfiltered and strip `X-Auth-Request-User`. After login,
+JupyterHub's own cookie governs the session. To undo, roll back to chart 0.6.3
+once refresh tokens work. See `session_expiry_rca_2026-09-29.md`.
+
 ## Development
 - Template using upstream charts and view output, eg: 
 ```bash
