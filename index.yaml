@@ -13,6 +13,24 @@ entries:
     version: 0.1.0
   rttl-jupyterhub:
   - apiVersion: v2
+    created: "2026-12-08T18:51:40.937636746Z"
+    dependencies:
+    - name: jupyterhub
+      repository: https://jupyterhub.github.io/helm-chart
+      version: 4.4.2
+    - condition: global.rttl.features.nfs.enabled
+      name: rttl-jh-nfs
+      repository: ""
+      version: 0.1.0
+    description: A Helm chart for the University of Washington JupyterHubs for Teaching
+      service
+    digest: e0f72d2fcfbfc82277a3999d22275c6dd8adc8b9d88749266e8c7e53e762cb34
+    name: rttl-jupyterhub
+    type: application
+    urls:
+    - https://github.com/uw-it-aca/rttl-charts/releases/download/rttl-jupyterhub-0.6.5/rttl-jupyterhub-0.6.5.tgz
+    version: 0.6.5
+  - apiVersion: v2
     created: "2026-12-04T19:35:11.355244102Z"
     dependencies:
     - name: jupyterhub
@@ -336,4 +354,4 @@ entries:
     urls:
     - https://github.com/uw-it-aca/rttl-charts/releases/download/rttl-jupyterhub-0.1.0/rttl-jupyterhub-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-04T19:35:11.355369667Z"
+generated: "2026-12-08T18:51:40.937737888Z"
