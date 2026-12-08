@@ -30,8 +30,6 @@ spec:
         - path:
             type: PathPrefix
             value: {{ trimSuffix "/" .Values.jupyterhub.hub.baseUrl }}/hub/api/
-      {{- /* TEMP session-timeout fallback: this route is not OAuth2-filtered. */}}
-      {{- include "rttl-jupyterhub.stripAuthHeaderFilter" . | nindent 6 }}
       backendRefs:
         - name: proxy-public
           port: 80
