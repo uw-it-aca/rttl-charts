@@ -19,6 +19,10 @@ spec:
     storage: 5Gi
   accessModes:
     - ReadWriteMany
+  # Pre-bind to this namespace's claim so a concurrent hub can't grab this PV
+  claimRef:
+    namespace: {{ .Release.Namespace }}
+    name: pvc-jupyterhub-nfs
   nfs:
     server: nfs-server.{{ .Release.Namespace }}.svc.cluster.local
     path: "/"
@@ -31,6 +35,7 @@ spec:
   accessModes:
     - ReadWriteMany
   storageClassName: ""
+  volumeName: {{ .Release.Namespace }}-nfs
   resources:
     requests:
       storage: 5Gi
