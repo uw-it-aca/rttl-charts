@@ -78,7 +78,7 @@ header; the hub runs a `RemoteUserAuthenticator` that trusts that header instead
 of doing its own Canvas OAuth. Gated by `global.rttl.features.gatewayOIDC.enabled`
 (default `false`), so existing hubs are unaffected.
 
-**TEMPORARY session-timeout fallback (chart 0.6.4):** the IdP is not yet issuing
+**TEMPORARY session-timeout fallback (chart 0.6.3.1):** the IdP is not yet issuing
 refresh tokens, so the gateway session would expire after ~10 minutes. While this
 chart version is in use, the OAuth2 `TrafficPolicy` targets only the
 `<release>-login` HTTPRoute (`<baseUrl>/hub/login`); the main hub route and the
