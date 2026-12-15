@@ -1,9 +1,9 @@
 dependencies:
 - name: jupyterhub
   repository: https://jupyterhub.github.io/helm-chart
-  version: 4.4.2
+  version: 4.5.0
 - name: rttl-jh-nfs
   repository: ""
   version: 0.1.0
-digest: sha256:d274941e1bfe0aaf0c39f398688b6ace6e332dfb9ef9bda035eb30aca4a0acdc
-generated: "2026-10-14T11:35:26.121619-07:00"
+digest: sha256:08297c35d64120f6ee9b6f9df288e87061876136613ccd479193e9c1684bcd72
+generated: "2026-12-15T12:57:28.983753-08:00"
